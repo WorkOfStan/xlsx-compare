@@ -85,7 +85,7 @@ jobs:
   super-linter:
     # The dependency chain enforces pytest -> prettier-fix -> super-linter.
     needs: prettier-fix
-    uses: WorkOfStan/seablast-actions/.github/workflows/linter.yml@v0.2.12
+    uses: WorkOfStan/seablast-actions/.github/workflows/linter.yml@v0.2.13
     permissions:
       contents: read
       statuses: write
