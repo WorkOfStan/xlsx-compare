@@ -3,7 +3,11 @@ name = "xlsx_compare"
 version = "0.2.2"
 description = ""
 authors = [{ name = "Stanislav Rejthar", email = "rejthar@stanislavrejthar.com" }]
-dependencies = ["pandas", "openpyxl", "mininterface[basic]<=1.2.2"]
+dependencies = [
+    "pandas",
+    "openpyxl",
+    "mininterface[basic] @ git+https://github.com/WorkOfStan/mininterface.git@ea928cfec5bd8b8f98069d5ac5e7bfc3caf88c61",
+]
 requires-python = ">=3.11"
 readme = "README.md"
 license = { text = "MIT" }

@@ -49,14 +49,15 @@
 ## Installation
 
 - Python 3.11 or later.
+- Git.
 - Install the package:
 
 ```bash
 pip install git+https://github.com/WorkOfStan/xlsx-compare.git
 ```
 
-The package limits `mininterface` to version 1.2.2 or earlier for Windows compatibility.
-It also installs the `basic` extra required for CLI argument parsing.
+The package pins the [Windows compatibility fix for Mininterface 1.4.0](https://github.com/WorkOfStan/mininterface/commit/ea928cfec5bd8b8f98069d5ac5e7bfc3caf88c61).
+It installs the `basic` extra required for CLI argument parsing.
 
 For editable installation and running tests, see [Development and contributing](#development-and-contributing).
 

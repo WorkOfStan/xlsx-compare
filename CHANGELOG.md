@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Security` in case of vulnerabilities
 
+## [0.2.3] - TBD
+
+### Changed
+
+- Pin Mininterface 1.4.0 to the fork commit that restores Windows compatibility.
+
 ## [0.2.2] - 2026-10-22
 
 feat: speed-up processing of large tables
