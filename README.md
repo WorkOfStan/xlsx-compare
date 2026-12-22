@@ -56,8 +56,7 @@
 pip install git+https://github.com/WorkOfStan/xlsx-compare.git
 ```
 
-The package pins the [Windows compatibility fix for Mininterface 1.4.0](https://github.com/WorkOfStan/mininterface/commit/ea928cfec5bd8b8f98069d5ac5e7bfc3caf88c61).
-It installs the `basic` extra required for CLI argument parsing.
+The package installs Mininterface with the `basic` extra required for CLI argument parsing.
 
 For editable installation and running tests, see [Development and contributing](#development-and-contributing).
 
