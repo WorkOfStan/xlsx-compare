@@ -21,9 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.2.3] - 2026-12-22
 
+chore: use the current Mininterface 1.4.1
+
 ### Changed
 
-- Remove the Mininterface fork pin now that version 1.4.1 includes the Windows fix.
+- unlock Mininterface version as the current version 1.4.1 is Windows fixed
 
 ## [0.2.2] - 2026-10-22
 
