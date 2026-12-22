@@ -19,7 +19,7 @@ default_extension: Optional[str] = None
 """Default file extension for the Save As dialog."""
 ```
 
-### Implementace GUI
+## Implementace GUI
 
 V [`_tk_interface/utils.py`](https://github.com/CZ-NIC/mininterface/blob/main/mininterface/_tk_interface/utils.py#L71-L120) už existuje funkce `choose_file_handler()`, která rozhoduje, jaký dialog se otevře.
 
