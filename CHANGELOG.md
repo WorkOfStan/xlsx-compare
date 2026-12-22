@@ -27,6 +27,10 @@ chore: use the current Mininterface 1.4.1
 
 - unlock Mininterface version as the current version 1.4.1 is Windows fixed
 
+### Fixed
+
+- Prevent Pandas4Warning when writing the blank summary row and comparing sheets of different sizes.
+
 ## [0.2.2] - 2026-10-22
 
 feat: speed-up processing of large tables

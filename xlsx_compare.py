@@ -68,8 +68,8 @@ def compare_dataframes_cell_by_cell(df_lft, df_rgt, sheet_handle: str) -> pd.Dat
     max_cols = max(df_lft.shape[1], df_rgt.shape[1])
     print(f"Size rows: {max_rows} cols: {max_cols}")
 
-    df_lft = df_lft.reindex(index=range(max_rows), columns=range(max_cols)).fillna("")
-    df_rgt = df_rgt.reindex(index=range(max_rows), columns=range(max_cols)).fillna("")
+    df_lft = df_lft.reindex(index=range(max_rows), columns=range(max_cols), fill_value="")
+    df_rgt = df_rgt.reindex(index=range(max_rows), columns=range(max_cols), fill_value="")
 
     values_lft = df_lft.to_numpy(dtype=object)
     values_rgt = df_rgt.to_numpy(dtype=object)
@@ -244,7 +244,7 @@ def write_report(args, workbooks, selected_sheets, output_writer):
     comparison_summary = [
         ["File 1", args.file1, ""],
         ["File 2", args.file2, ""],
-        [],  # Add an empty row for separation
+        [None, None, None],  # Add an empty row for separation
     ]
 
     for sheet in selected_sheets:

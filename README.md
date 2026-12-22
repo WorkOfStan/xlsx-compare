@@ -60,6 +60,14 @@ The package installs Mininterface with the `basic` extra required for CLI argume
 
 For editable installation and running tests, see [Development and contributing](#development-and-contributing).
 
+To update to a specific versions
+
+```bash
+python -m pip install --upgrade "mininterface[basic]==1.4.1"
+#Verify the installed version:
+python -m pip show mininterface
+```
+
 ---
 
 ## Usage
