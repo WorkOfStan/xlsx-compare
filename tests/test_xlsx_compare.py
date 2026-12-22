@@ -6,12 +6,15 @@ from contextlib import ExitStack
 from functools import partial
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
 import pandas as pd
 import pytest
 from mininterface import Mininterface, run
+from mininterface._lib.form_dict import dataclass_to_tagdict
+from mininterface.tag import PathTag
 from openpyxl import Workbook, load_workbook
 from pandas.io.excel._openpyxl import OpenpyxlWriter
 
@@ -537,8 +540,42 @@ def test_positional_output(arguments, expected_output, expected_sheets, cached_v
     assert env.file1 == Path("a.xlsx")
     assert env.file2 == Path("b.xlsx")
     assert env.output == Path(expected_output)
+    tag = dataclass_to_tagdict(env)[""]["output"]
+    assert isinstance(tag, PathTag)
+    assert tag.save_as and tag.default_extension == ".xlsx"
+    assert tag.val == env.output
     assert env.sheets == expected_sheets
     assert env.cached_values is cached_values
+
+
+def test_save_as_output(tmp_path, monkeypatch):
+    """Keep the original path on cancel and defer file creation until comparison."""
+    pytest.importorskip("tkinter")
+    dialogs = pytest.importorskip("mininterface._tk_interface.utils")
+    env = app.Env(Path("a.xlsx"), Path("b.xlsx"))
+    tags = dataclass_to_tagdict(env)[""]
+    assert not tags["file1"].save_as and not tags["file2"].save_as
+    selected = tmp_path / "new report.xlsx"
+    dialog = Mock(side_effect=["", str(selected)])
+    monkeypatch.setattr(dialogs, "asksaveasfilename", dialog)
+    variable = Mock()
+    variable.get.return_value = str(tmp_path / env.output)
+    choose = dialogs.choose_file_handler(variable, tags["output"])
+
+    choose()
+    variable.set.assert_not_called()
+    dialog.assert_called_once_with(
+        title="Save As",
+        initialdir=str(tmp_path),
+        initialfile="comparison_output.xlsx",
+        defaultextension=".xlsx",
+        confirmoverwrite=True,
+    )
+    choose()
+    variable.set.assert_called_once_with(str(selected))
+    assert tags["output"].update(str(selected))
+    assert env.output == selected
+    assert not selected.exists()
 
 
 @pytest.mark.parametrize("output_name", [None, "c1.xlsx"])

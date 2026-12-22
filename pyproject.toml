@@ -6,7 +6,7 @@ authors = [{ name = "Stanislav Rejthar", email = "rejthar@stanislavrejthar.com" 
 dependencies = [
     "pandas",
     "openpyxl",
-    "mininterface[basic]",
+    "mininterface[basic] @ git+https://github.com/WorkOfStan/mininterface.git@308baba3a83b38a6e6393cb74ab7fbb61393e64f",
 ]
 requires-python = ">=3.11"
 readme = "README.md"

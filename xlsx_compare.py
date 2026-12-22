@@ -8,11 +8,13 @@ from contextlib import ExitStack, closing, contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from typing import Annotated
 from zipfile import BadZipFile
 
 import pandas as pd
 from mininterface import run
 from mininterface.cli import Positional
+from mininterface.tag import PathTag
 from openpyxl import load_workbook
 from openpyxl.styles import Alignment, Border, Font, Side
 from openpyxl.utils.exceptions import IllegalCharacterError, InvalidFileException
@@ -28,7 +30,9 @@ class Env:
     """First Excel file path"""
     file2: Positional[Path]
     """Second Excel file path"""
-    output: Positional[Path] = Path("comparison_output.xlsx")
+    output: Annotated[Positional[Path], PathTag(save_as=True, default_extension=".xlsx")] = Path(
+        "comparison_output.xlsx"
+    )
     """Output Excel file path"""
 
     sheets: list[str] = field(default_factory=list)

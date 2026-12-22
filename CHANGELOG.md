@@ -9,7 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added` for new features
 
+- Add a Save As dialog for the output report with a default `.xlsx` extension and overwrite confirmation.
+
 ### `Changed` for changes in existing functionality
+
+- Pin Mininterface to WorkOfStan/mininterface commit `308baba` for Save As support.
 
 ### `Deprecated` for soon-to-be removed features
 

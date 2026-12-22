@@ -56,16 +56,16 @@
 pip install git+https://github.com/WorkOfStan/xlsx-compare.git
 ```
 
-The package installs Mininterface with the `basic` extra required for CLI argument parsing.
+The package installs [Mininterface at commit `308baba`](https://github.com/WorkOfStan/mininterface/commit/308baba3a83b38a6e6393cb74ab7fbb61393e64f) for the Tk Save As dialog, with the `basic` extra for CLI argument parsing.
 
 For editable installation and running tests, see [Development and contributing](#development-and-contributing).
 
-To update to a specific versions
+If you already installed Mininterface 1.4.1, reinstall the pinned revision. Both builds report the same version.
 
 ```bash
-python -m pip install --upgrade "mininterface[basic]==1.4.1"
-#Verify the installed version:
-python -m pip show mininterface
+python -m pip install --force-reinstall --no-deps "mininterface[basic] @ git+https://github.com/WorkOfStan/mininterface.git@308baba3a83b38a6e6393cb74ab7fbb61393e64f"
+# Verify the installed version and Git revision:
+python -c "from importlib.metadata import distribution; d = distribution('mininterface'); print(d.version, d.read_text('direct_url.json'))"
 ```
 
 ---
@@ -100,6 +100,8 @@ xlsx_compare a.xlsx b.xlsx report.xlsx --cached-values
 ```
 
 ### Graphical User Interface
+
+Use the **Output** file picker to open **Save As**. Choose a folder and enter a new filename or select an existing report. The dialog offers `comparison_output.xlsx` by default, adds `.xlsx` if you omit the extension, and asks before overwriting an existing file. Cancelling keeps the previous path. Selecting a path creates no file until the comparison succeeds.
 
 In the sheet-selection field, enter a list with square brackets and quoted names separated by commas:
 

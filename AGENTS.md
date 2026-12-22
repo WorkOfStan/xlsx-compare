@@ -11,6 +11,7 @@
 ## Setup and tests
 
 Use Python 3.11 or later, pip 25.1 or later, and an activated virtual environment.
+Keep Git available for the Mininterface revision pinned in `pyproject.toml`. Its Save As API is required by `Env.output`.
 Run commands from the repository root:
 
 ```bash
