@@ -2,11 +2,11 @@ Prošel jsem tvůj fork `mininterface` ve verzi **1.4.0**, jeho historii, nainst
 
 **Obě funkcionality jsou podle mě dobře realizovatelné přímo v `mininterface`.** Save As je poměrně jednoduché rozšíření. Windows kompatibilita vyžaduje hlubší zásah, ale příčina je dobře identifikovatelná.
 
-| Funkcionalita | 1.2.2 | 1.3.0 | 1.3.1 | 1.4.0 |
-|---|---|---|---|---|
-| Dialog Open | ✅ | ✅ | ✅ | ✅ |
-| Dialog Save As | ❌ | ❌ | ❌ | ❌ |
-| Spouštění GUI kompatibilní s Windows | ✅ | ❌ | ❌ | ❌ |
+| Funkcionalita                        | 1.2.2 | 1.3.0 | 1.3.1 | 1.4.0 |
+| ------------------------------------ | ----- | ----- | ----- | ----- |
+| Dialog Open                          | ✅    | ✅    | ✅    | ✅    |
+| Dialog Save As                       | ❌    | ❌    | ❌    | ❌    |
+| Spouštění GUI kompatibilní s Windows | ✅    | ❌    | ❌    | ❌    |
 
 ## 1. Proč novější mininterface nefunguje na Windows?
 
@@ -118,12 +118,12 @@ Tady je situace výrazně jednodušší.
 
 Mininterface už má třídu [`PathTag`](https://github.com/CZ-NIC/mininterface/blob/main/mininterface/tag/path_tag.py), která podporuje následující parametry:
 
-| Parametr | Význam |
-|---|---|
-| `multiple` | Výběr více souborů |
-| `exist` | Kontrola existence |
-| `is_dir` | Výběr a validace adresáře |
-| `is_file` | Validace existujícího souboru |
+| Parametr   | Význam                        |
+| ---------- | ----------------------------- |
+| `multiple` | Výběr více souborů            |
+| `exist`    | Kontrola existence            |
+| `is_dir`   | Výběr a validace adresáře     |
+| `is_file`  | Validace existujícího souboru |
 
 Doplnil bych dva nové volitelné parametry:
 
@@ -141,11 +141,11 @@ V [`_tk_interface/utils.py`](https://github.com/CZ-NIC/mininterface/blob/main/mi
 
 Stačí ji rozšířit o další variantu.
 
-| Konfigurace | Tkinter dialog |
-|---|---|
-| `PathTag()` | `askopenfilename()` |
-| `PathTag(multiple=True)` | `askopenfilenames()` |
-| `PathTag(is_dir=True)` | `askdirectory()` |
+| Konfigurace                 | Tkinter dialog            |
+| --------------------------- | ------------------------- |
+| `PathTag()`                 | `askopenfilename()`       |
+| `PathTag(multiple=True)`    | `askopenfilenames()`      |
+| `PathTag(is_dir=True)`      | `askdirectory()`          |
 | **`PathTag(save_as=True)`** | **`asksaveasfilename()`** |
 
 Samotný [Tkinter už Save As podporuje](https://docs.python.org/3/library/dialog.html#tkinter.filedialog.asksaveasfilename). Není potřeba přidávat žádnou externí závislost.
@@ -200,14 +200,14 @@ Mimochodem jsem ověřil, že už současná verze 1.2.2 při validaci `PathTag`
 
 Orientační odhad včetně testů a dokumentace:
 
-| Změna | Náročnost | Odhad |
-|---|---|---:|
+| Změna                                   | Náročnost  |     Odhad |
+| --------------------------------------- | ---------- | --------: |
 | Windows fallback pro `simple_term_menu` | Velmi malá | 15–30 min |
-| Windows komunikace mezi procesy | Střední | 3–6 h |
-| Windows CI a regresní testy | Střední | 2–4 h |
-| Save As v Tkinter GUI | Malá | 1–2 h |
-| Save As testy a dokumentace | Malá | 1–2 h |
-| Integrace do xlsx-compare | Velmi malá | 30 min |
+| Windows komunikace mezi procesy         | Střední    |     3–6 h |
+| Windows CI a regresní testy             | Střední    |     2–4 h |
+| Save As v Tkinter GUI                   | Malá       |     1–2 h |
+| Save As testy a dokumentace             | Malá       |     1–2 h |
+| Integrace do xlsx-compare               | Velmi malá |    30 min |
 
 Jde o předběžný odhad. Kompletní Windows testy mohou odhalit další problémy. Lokálně nainstalované verze `tyro` a `textual` jsou starší, než fork vyžaduje, takže jsem neověřil kompletní běh nové verze aplikace.
 
