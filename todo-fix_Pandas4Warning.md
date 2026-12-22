@@ -1,3 +1,5 @@
+# TODO: fix Pandas4Warning
+
 .\.venv\Scripts\python.exe .\xlsx_compare.py
 File1: K:\Dropbox\Work\godsdev-github\xlsx-compare\examples\a.xlsx
 File2: K:\Dropbox\Work\godsdev-github\xlsx-compare\examples\b.xlsx
