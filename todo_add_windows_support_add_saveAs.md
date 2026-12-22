@@ -82,15 +82,16 @@ Zbytek aplikace by mohl zůstat beze změny. Kombinaci `Annotated` a `Positional
 
 Orientační odhad včetně testů a dokumentace:
 
-| Změna                                   | Náročnost  |     Odhad |
-| --------------------------------------- | ---------- | --------: |
-| Save As v Tkinter GUI                   | Malá       |     1–2 h |
-| Save As testy a dokumentace             | Malá       |     1–2 h |
-| Integrace do xlsx-compare               | Velmi malá |    30 min |
+| Změna                       | Náročnost  |  Odhad |
+| --------------------------- | ---------- | -----: |
+| Save As v Tkinter GUI       | Malá       |  1–2 h |
+| Save As testy a dokumentace | Malá       |  1–2 h |
+| Integrace do xlsx-compare   | Velmi malá | 30 min |
 
 ## Pull request pro [CZ-NIC/mininterface](https://github.com/CZ-NIC/mininterface)
 
 **`feat: support Save As dialogs for PathTag`**
+
 - Rozšíření veřejného API.
 - Nativní dialog v Tkinteru.
 - Validace, dokumentace a testy.
